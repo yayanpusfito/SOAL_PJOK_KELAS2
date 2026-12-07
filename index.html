@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan PJOK Kelas 2 - Kerajaan Nanas</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Nunito untuk nuansa ceria ramah anak -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(180deg, #87CEEB 0%, #E0F7FA 55%, #FFF8E1 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        /* Animasi melayang lembut untuk karakter & nanas */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes bounce-short {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+        .animate-pop {
+            animation: bounce-short 0.35s ease-out;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.35s ease-in-out;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FEF3C7;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #F59E0B;
+            border-radius: 10px;
+        }
+        /* Pola sisik nanas halus untuk kartu */
+        .pineapple-pattern {
+            background-image: radial-gradient(#FBBF24 1.5px, transparent 1.5px), radial-gradient(#F59E0B 1.5px, #FFFBEB 1.5px);
+            background-size: 28px 28px;
+            background-position: 0 0, 14px 14px;
+        }
+        .btn-3d {
+            transition: all 0.15s ease;
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.18);
+        }
+        .btn-3d:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+        }
+    </style>
+</head>
+<body class="relative text-amber-950 flex flex-col justify-between">
+
+    <!-- Latar Belakang Dekorasi Kerajaan Nanas (SVG) -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <!-- Matahari Tropis -->
+        <svg class="absolute top-6 right-8 w-24 h-24 md:w-32 md:h-32 opacity-90 animate-spin" style="animation-duration: 45s;" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="26" fill="#FDE047" />
+            <g stroke="#FACC15" stroke-width="5" stroke-linecap="round">
+                <line x1="50" y1="6" x2="50" y2="18" />
+                <line x1="50" y1="82" x2="50" y2="94" />
+                <line x1="6" y1="50" x2="18" y2="50" />
+                <line x1="82" y1="50" x2="94" y2="50" />
+                <line x1="19" y1="19" x2="27" y2="27" />
+                <line x1="73" y1="73" x2="81" y2="81" />
+                <line x1="81" y1="19" x2="73" y2="27" />
+                <line x1="27" y1="73" x2="19" y2="81" />
+            </g>
+        </svg>
+
+        <!-- Awan-awan lucu -->
+        <svg class="absolute top-12 left-6 w-36 h-20 opacity-85 animate-float" viewBox="0 0 140 70">
+            <path d="M30,55 Q15,55 15,40 Q15,26 30,25 Q38,10 58,12 Q78,10 86,25 Q105,24 108,40 Q110,55 92,55 Z" fill="#FFFFFF"/>
+        </svg>
+        <svg class="absolute top-28 right-1/4 w-28 h-16 opacity-75 animate-float" style="animation-delay: 1.5s;" viewBox="0 0 140 70">
+            <path d="M30,55 Q15,55 15,40 Q15,26 30,25 Q38,10 58,12 Q78,10 86,25 Q105,24 108,40 Q110,55 92,55 Z" fill="#FFFFFF"/>
+        </svg>
+
+        <!-- Bukit & Istana Nanas di kejauhan (Bawah Layar) -->
+        <svg class="absolute bottom-0 left-0 w-full h-44 md:h-64" preserveAspectRatio="none" viewBox="0 0 1440 320">
+            <!-- Bukit Hijau Belakang -->
+            <path fill="#86EFAC" d="M0,224L80,213.3C160,203,320,181,480,186.7C640,192,800,224,960,224C1120,224,1280,192,1360,176L1440,160L1440,320L0,320Z"></path>
+            <!-- Siluet Istana Nanas Tengah -->
+            <g transform="translate(650, 75) scale(0.9)">
+                <!-- Daun Mahkota Istana -->
+                <path d="M75,45 L55,5 L75,25 L95,0 L115,25 L135,5 L115,45 Z" fill="#16A34A"/>
+                <!-- Badan Istana Nanas -->
+                <rect x="50" y="42" width="90" height="115" rx="40" fill="#F59E0B" stroke="#D97706" stroke-width="4"/>
+                <!-- Menara Samping -->
+                <rect x="20" y="85" width="35" height="75" rx="15" fill="#FBBF24" stroke="#D97706" stroke-width="3"/>
+                <path d="M22,85 L37,55 L53,85 Z" fill="#22C55E"/>
+                <rect x="135" y="85" width="35" height="75" rx="15" fill="#FBBF24" stroke="#D97706" stroke-width="3"/>
+                <path d="M137,85 L152,55 L168,85 Z" fill="#22C55E"/>
+                <!-- Pintu Gerbang Istana -->
+                <path d="M80,157 L80,115 A15,15 0 0,1 110,115 L110,157 Z" fill="#78350F"/>
+                <!-- Jendela -->
+                <circle cx="95" cy="78" r="10" fill="#FEF08A" stroke="#92400E" stroke-width="2"/>
+            </g>
+            <!-- Bukit Hijau Depan -->
+            <path fill="#4ADE80" d="M0,256L120,245.3C240,235,480,213,720,224C960,235,1200,277,1320,298.7L1440,320L0,320Z"></path>
+            <!-- Tanaman Nanas Kecil Kiri & Kanan -->
+            <g transform="translate(110, 215)">
+                <path d="M15,25 L5,5 L18,16 L25,0 L32,16 L45,5 L35,25 Z" fill="#15803D"/>
+                <ellipse cx="25" cy="40" rx="16" ry="20" fill="#F59E0B"/>
+            </g>
+            <g transform="translate(1240, 225)">
+                <path d="M15,25 L5,5 L18,16 L25,0 L32,16 L45,5 L35,25 Z" fill="#15803D"/>
+                <ellipse cx="25" cy="40" rx="16" ry="20" fill="#F59E0B"/>
+            </g>
+        </svg>
+    </div>
+
+    <!-- Canvas Confetti untuk Perayaan -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="relative z-10 w-full max-w-5xl mx-auto px-4 pt-3 pb-2 flex items-center justify-between">
+        <div class="flex items-center gap-2 bg-white/90 backdrop-blur-sm px-3.5 py-2 rounded-2xl shadow-md border-2 border-amber-300">
+            <!-- Ikon Mahkota Nanas -->
+            <svg class="w-8 h-8 shrink-0" viewBox="0 0 64 64">
+                <path d="M22,22 L14,6 L26,15 L32,4 L38,15 L50,6 L42,22 Z" fill="#16A34A"/>
+                <ellipse cx="32" cy="40" rx="17" ry="20" fill="#F59E0B" stroke="#B45309" stroke-width="2.5"/>
+                <path d="M20,33 L44,47 M20,47 L44,33 M32,21 L32,59" stroke="#D97706" stroke-width="2"/>
+                <circle cx="27" cy="38" r="2.2" fill="#451A03"/>
+                <circle cx="37" cy="38" r="2.2" fill="#451A03"/>
+                <path d="M28,44 Q32,48 36,44" stroke="#451A03" stroke-width="2" fill="none" stroke-linecap="round"/>
+            </svg>
+            <div>
+                <span class="font-display font-bold text-amber-800 text-sm sm:text-base block leading-tight">Kerajaan Nanas</span>
+                <span class="text-xs font-bold text-emerald-700 block">ASAS PJOK Kelas 2 SD</span>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+            <!-- Tombol Musik/Efek Suara -->
+            <button id="btn-sound" onclick="toggleSound()" title="Suara Efek" class="bg-white/90 hover:bg-amber-100 text-amber-800 p-2.5 rounded-2xl shadow-md border-2 border-amber-300 transition active:scale-95">
+                <svg id="icon-sound-on" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                </svg>
+                <svg id="icon-sound-off" class="w-6 h-6 hidden text-rose-500" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+                </svg>
+            </button>
+
+            <!-- Tombol Peta Soal (Muncul saat kuis aktif) -->
+            <button id="btn-map" onclick="toggleMapModal()" class="hidden bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold px-3.5 py-2 rounded-2xl shadow-md border-2 border-emerald-700 text-sm flex items-center gap-1.5 transition active:scale-95">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/>
+                </svg>
+                <span>Peta 60 Soal</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="relative z-10 flex-1 flex items-center justify-center w-full max-w-4xl mx-auto px-4 py-4">
+
+        <!-- 1. LAYAR AWAL (START SCREEN) -->
+        <section id="screen-start" class="w-full max-w-xl bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-amber-400 pineapple-pattern text-center">
+            <!-- Karakter Raja Nanas -->
+            <div class="w-32 h-32 mx-auto mb-3 animate-float">
+                <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+                    <!-- Daun Nanas -->
+                    <path d="M42,38 L28,12 L48,26 L60,6 L72,26 L92,12 L78,38 Z" fill="#16A34A" stroke="#14532D" stroke-width="2"/>
+                    <!-- Mahkota Emas Raja -->
+                    <path d="M44,36 L44,24 L52,30 L60,21 L68,30 L76,24 L76,36 Z" fill="#FDE047" stroke="#B45309" stroke-width="2"/>
+                    <!-- Badan Nanas -->
+                    <ellipse cx="60" cy="74" rx="32" ry="38" fill="#F59E0B" stroke="#B45309" stroke-width="3"/>
+                    <!-- Garis sisik nanas -->
+                    <path d="M36,56 L84,92 M36,92 L84,56 M60,37 L60,111 M30,74 L90,74" stroke="#D97706" stroke-width="2" opacity="0.65"/>
+                    <!-- Jubah Merah Kerajaan -->
+                    <path d="M32,86 Q60,104 88,86 L94,108 Q60,120 26,108 Z" fill="#EF4444" stroke="#991B1B" stroke-width="2"/>
+                    <!-- Wajah Ceria -->
+                    <circle cx="49" cy="68" r="4" fill="#451A03"/>
+                    <circle cx="71" cy="68" r="4" fill="#451A03"/>
+                    <circle cx="50.5" cy="66.5" r="1.3" fill="#FFFFFF"/>
+                    <circle cx="72.5" cy="66.5" r="1.3" fill="#FFFFFF"/>
+                    <!-- Pipi merona -->
+                    <ellipse cx="42" cy="74" rx="4" ry="2.5" fill="#FB7185" opacity="0.7"/>
+                    <ellipse cx="78" cy="74" rx="4" ry="2.5" fill="#FB7185" opacity="0.7"/>
+                    <!-- Senyum -->
+                    <path d="M51,78 Q60,87 69,78" stroke="#451A03" stroke-width="3" fill="none" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <span class="inline-block bg-amber-100 text-amber-800 font-extrabold text-xs sm:text-sm px-4 py-1 rounded-full border-2 border-amber-300 mb-2">
+                UJIAN ASAS PJOK KELAS 2 SD
+            </span>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold text-amber-900 mb-2 leading-tight">
+                Petualangan Kerajaan Nanas
+            </h1>
+            <p class="text-amber-800 font-semibold text-sm sm:text-base mb-5">
+                Ayo bantu Raja Nanas menyelesaikan <strong>60 Tantangan PJOK</strong>! Kumpulkan Koin Nanas Emas dari setiap soal yang kamu jawab dengan benar.
+            </p>
+
+            <!-- Info 3 Wilayah Kerajaan (Materi) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-6 text-left">
+                <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3">
+                    <div class="font-display font-bold text-emerald-800 text-xs uppercase">Pos 1 (Soal 1-20)</div>
+                    <div class="text-xs font-bold text-emerald-950 mt-0.5">Permainan Jala Ikan, Bola Keranjang, Ekor Naga, Suit & Bentengan</div>
+                </div>
+                <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3">
+                    <div class="font-display font-bold text-amber-800 text-xs uppercase">Pos 2 (Soal 21-40)</div>
+                    <div class="text-xs font-bold text-amber-950 mt-0.5">Gerak Melatih Kelentukan Tubuh (Peregangan & Liukan)</div>
+                </div>
+                <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-3">
+                    <div class="font-display font-bold text-sky-800 text-xs uppercase">Pos 3 (Soal 41-60)</div>
+                    <div class="text-xs font-bold text-sky-950 mt-0.5">Amati Gambar & Tebak Nama Gerakan PJOK</div>
+                </div>
+            </div>
+
+            <!-- Input Nama Siswa -->
+            <div class="mb-5 text-left">
+                <label for="student-name" class="block font-display font-bold text-amber-900 text-sm mb-1.5">
+                    Siapa nama Ksatria Nanas hari ini?
+                </label>
+                <input type="text" id="student-name" maxlength="30" placeholder="Ketik namamu di sini..."
+                    class="w-full px-4 py-3 rounded-2xl border-3 border-amber-400 bg-white text-amber-950 font-bold text-base focus:outline-none focus:ring-4 focus:ring-amber-300 transition"
+                    onkeypress="if(event.key === 'Enter') startQuiz()">
+                <p id="name-error" class="hidden text-rose-600 text-xs font-bold mt-1.5">
+                    * Yuk tulis namamu dulu sebelum masuk ke Istana Nanas!
+                </p>
+            </div>
+
+            <!-- Pilihan Mode Urutan Soal -->
+            <div class="flex items-center justify-center gap-2 mb-5">
+                <input type="checkbox" id="shuffle-questions" class="w-4 h-4 accent-emerald-600 rounded cursor-pointer">
+                <label for="shuffle-questions" class="text-xs sm:text-sm font-bold text-amber-900 cursor-pointer">
+                    Acak urutan nomor soal (Pilihan A, B, C, D selalu diacak otomatis)
+                </label>
+            </div>
+
+            <button onclick="startQuiz()" class="btn-3d w-full bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-display font-bold text-lg sm:text-xl py-3.5 px-6 rounded-2xl border-2 border-emerald-800 flex items-center justify-center gap-2">
+                <span>Mulai Petualangan (60 Soal)</span>
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                </svg>
+            </button>
+        </section>
+
+        <!-- 2. LAYAR KUIS (QUIZ SCREEN) -->
+        <section id="screen-quiz" class="hidden w-full">
+            <!-- Panel Status Atas (Progress & Skor) -->
+            <div class="bg-white/95 backdrop-blur-md rounded-3xl p-4 mb-4 shadow-lg border-3 border-amber-400">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-amber-500 text-white font-display font-bold px-3 py-1 rounded-xl text-sm shadow-sm">
+                            Soal <span id="q-current">1</span> / 60
+                        </span>
+                        <span id="q-category-badge" class="bg-emerald-100 text-emerald-800 font-extrabold px-3 py-1 rounded-xl text-xs border border-emerald-300">
+                            Bagian I: Permainan
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <div class="text-xs sm:text-sm font-bold text-amber-900">
+                            Peserta: <span id="display-name" class="text-emerald-700 font-extrabold">Siswa</span>
+                        </div>
+                        <div class="flex items-center gap-1 bg-amber-100 border-2 border-amber-300 px-3 py-1 rounded-xl">
+                            <span class="text-base">🍍</span>
+                            <span id="score-count" class="font-display font-bold text-amber-900 text-sm">0</span>
+                            <span class="text-xs font-bold text-amber-700">Benar</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Progress Bar Perjalanan ke Istana -->
+                <div class="relative w-full h-4 bg-amber-100 rounded-full overflow-hidden border border-amber-300">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-amber-400 via-yellow-400 to-emerald-500 transition-all duration-300 rounded-full" style="width: 1.66%;"></div>
+                </div>
+            </div>
+
+            <!-- Kartu Soal Utama -->
+            <div id="question-card" class="bg-white/95 backdrop-blur-md rounded-3xl p-5 sm:p-7 shadow-2xl border-4 border-amber-400 transition-all">
+                
+                <!-- Container Ilustrasi SVG (Jika soal memiliki gambar) -->
+                <div id="illustration-wrapper" class="hidden mb-5">
+                    <div class="bg-gradient-to-b from-sky-100 to-emerald-50 border-3 border-amber-300 rounded-2xl p-3 flex flex-col items-center justify-center shadow-inner">
+                        <div id="illustration-container" class="w-full max-w-sm h-44 sm:h-52 flex items-center justify-center">
+                            <!-- SVG dirender oleh JS di sini -->
+                        </div>
+                        <span id="illustration-caption" class="text-xs font-bold text-amber-800 bg-white/80 px-3 py-0.5 rounded-full mt-1 border border-amber-200">
+                            Amati gambar di atas dengan teliti!
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Teks Pertanyaan -->
+                <h2 id="question-text" class="font-display text-lg sm:text-2xl font-bold text-amber-950 mb-5 leading-snug">
+                    Memuat pertanyaan...
+                </h2>
+
+                <!-- Pilihan Jawaban (A, B, C, D - Diacak) -->
+                <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+                    <!-- Tombol pilihan dirender oleh JS -->
+                </div>
+
+                <!-- Kotak Penjelasan & Feedback -->
+                <div id="feedback-box" class="hidden mt-5 p-4 rounded-2xl border-2 transition-all">
+                    <div class="flex items-start gap-3">
+                        <div id="feedback-icon" class="text-2xl shrink-0 mt-0.5">🎉</div>
+                        <div>
+                            <h3 id="feedback-title" class="font-display font-bold text-base sm:text-lg">Hebat! Jawabanmu Benar!</h3>
+                            <p id="feedback-explanation" class="text-sm font-semibold mt-1 leading-relaxed">Penjelasan soal.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tombol Navigasi Bawah -->
+                <div class="mt-6 pt-4 border-t-2 border-amber-100 flex items-center justify-between gap-3">
+                    <button id="btn-prev" onclick="prevQuestion()" class="btn-3d bg-amber-100 hover:bg-amber-200 disabled:opacity-40 text-amber-900 font-display font-bold px-4 py-2.5 rounded-2xl border-2 border-amber-300 text-sm sm:text-base flex items-center gap-1.5">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                        </svg>
+                        <span>Sebelumnya</span>
+                    </button>
+
+                    <button id="btn-next" onclick="nextQuestion()" class="btn-3d bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-display font-bold px-5 py-2.5 rounded-2xl border-2 border-amber-700 text-sm sm:text-base flex items-center gap-1.5 ml-auto">
+                        <span id="btn-next-text">Soal Berikutnya</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. LAYAR HASIL AKHIR (RESULT SCREEN) -->
+        <section id="screen-result" class="hidden w-full max-w-2xl bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-amber-400 pineapple-pattern text-center">
+            <div class="w-28 h-28 mx-auto mb-2 animate-float">
+                <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+                    <path d="M42,38 L28,12 L48,26 L60,6 L72,26 L92,12 L78,38 Z" fill="#16A34A"/>
+                    <path d="M40,36 L40,20 L50,28 L60,16 L70,28 L80,20 L80,36 Z" fill="#FDE047" stroke="#B45309" stroke-width="2.5"/>
+                    <ellipse cx="60" cy="74" rx="32" ry="38" fill="#F59E0B" stroke="#B45309" stroke-width="3"/>
+                    <circle cx="49" cy="68" r="4" fill="#451A03"/>
+                    <circle cx="71" cy="68" r="4" fill="#451A03"/>
+                    <path d="M48,77 Q60,90 72,77" stroke="#451A03" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <span class="inline-block bg-emerald-100 text-emerald-800 font-extrabold text-xs px-4 py-1 rounded-full border-2 border-emerald-300 mb-2">
+                PETUALANGAN SELESAI!
+            </span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-amber-900">
+                Selamat, <span id="result-name" class="text-emerald-700">Ksatria</span>!
+            </h2>
+            <p id="result-title-badge" class="font-display text-lg sm:text-xl font-bold text-amber-600 mt-1 mb-4">
+                Gelar: Ksatria Nanas Agung 👑
+            </p>
+
+            <!-- Kartu Skor Besar -->
+            <div class="bg-gradient-to-br from-amber-100 to-yellow-50 border-3 border-amber-400 rounded-3xl p-5 mb-5 shadow-inner">
+                <div class="text-xs font-extrabold text-amber-800 uppercase tracking-wider">Nilai Akhir Ujian PJOK</div>
+                <div id="result-score" class="font-display text-5xl sm:text-6xl font-bold text-amber-900 my-1">100</div>
+                <div class="flex justify-center gap-4 mt-3 text-sm font-extrabold">
+                    <span class="bg-emerald-500 text-white px-3.5 py-1 rounded-xl">✓ Benar: <span id="result-correct">60</span></span>
+                    <span class="bg-rose-500 text-white px-3.5 py-1 rounded-xl">✕ Salah: <span id="result-wrong">0</span></span>
+                </div>
+            </div>
+
+            <!-- Rincian Per Bagian Materi -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-6 text-left">
+                <div class="bg-white border-2 border-emerald-300 rounded-2xl p-3">
+                    <div class="text-xs font-bold text-emerald-800">Bagian I (Permainan)</div>
+                    <div id="stat-part1" class="font-display font-bold text-lg text-emerald-950">20 / 20 Benar</div>
+                </div>
+                <div class="bg-white border-2 border-amber-300 rounded-2xl p-3">
+                    <div class="text-xs font-bold text-amber-800">Bagian II (Kelentukan)</div>
+                    <div id="stat-part2" class="font-display font-bold text-lg text-amber-950">20 / 20 Benar</div>
+                </div>
+                <div class="bg-white border-2 border-sky-300 rounded-2xl p-3">
+                    <div class="text-xs font-bold text-sky-800">Bagian III (Gerakan)</div>
+                    <div id="stat-part3" class="font-display font-bold text-lg text-sky-950">20 / 20 Benar</div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <button onclick="reviewQuiz()" class="btn-3d bg-amber-100 hover:bg-amber-200 text-amber-900 font-display font-bold py-3 px-6 rounded-2xl border-2 border-amber-400">
+                    Lihat Kembali Jawaban
+                </button>
+                <button onclick="restartQuiz()" class="btn-3d bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-display font-bold py-3 px-6 rounded-2xl border-2 border-emerald-800">
+                    Main Lagi (Acak Pilihan) 🔄
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL PETA NAVIGASI 60 SOAL -->
+    <div id="modal-map" class="hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[85vh] flex flex-col border-4 border-amber-400 shadow-2xl overflow-hidden">
+            <div class="p-4 bg-amber-100 border-b-2 border-amber-300 flex items-center justify-between">
+                <div>
+                    <h3 class="font-display font-bold text-lg text-amber-950">Peta 60 Soal Kerajaan Nanas</h3>
+                    <p class="text-xs font-bold text-amber-800">Klik nomor soal untuk melompat langsung</p>
+                </div>
+                <button onclick="toggleMapModal()" class="bg-white hover:bg-rose-100 text-rose-600 font-bold w-9 h-9 rounded-xl border-2 border-amber-300 flex items-center justify-center">✕</button>
+            </div>
+
+            <div class="p-3 bg-amber-50 border-b border-amber-200 flex flex-wrap gap-3 text-xs font-bold justify-center">
+                <span class="flex items-center gap-1"><span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block"></span> Benar</span>
+                <span class="flex items-center gap-1"><span class="w-3.5 h-3.5 rounded bg-rose-500 inline-block"></span> Salah</span>
+                <span class="flex items-center gap-1"><span class="w-3.5 h-3.5 rounded bg-amber-400 inline-block"></span> Sedang Dibuka</span>
+                <span class="flex items-center gap-1"><span class="w-3.5 h-3.5 rounded bg-gray-200 inline-block"></span> Belum Dijawab</span>
+            </div>
+
+            <div id="map-grid" class="p-4 overflow-y-auto grid grid-cols-6 sm:grid-cols-10 gap-2">
+                <!-- Tombol nomor 1-60 dirender oleh JS -->
+            </div>
+
+            <div class="p-3 bg-amber-50 border-t-2 border-amber-200 flex justify-between items-center">
+                <span id="map-progress-text" class="text-xs font-extrabold text-amber-900">Terjawab: 0 / 60</span>
+                <button onclick="finishQuizEarly()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-xs sm:text-sm px-4 py-2 rounded-xl">
+                    Selesai & Lihat Nilai
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL KONFIRMASI SELESAI (Pengganti confirm()) -->
+    <div id="modal-confirm" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 border-4 border-amber-400 text-center shadow-2xl">
+            <div class="text-4xl mb-2">🍍</div>
+            <h3 class="font-display font-bold text-xl text-amber-950 mb-2">Selesaikan Ujian Sekarang?</h3>
+            <p id="confirm-msg" class="text-sm font-bold text-amber-800 mb-5">
+                Kamu masih memiliki soal yang belum dijawab. Yakin ingin melihat hasil akhir?
+            </p>
+            <div class="flex gap-3 justify-center">
+                <button onclick="closeConfirmModal()" class="btn-3d bg-gray-200 hover:bg-gray-300 text-gray-800 font-display font-bold px-5 py-2.5 rounded-2xl">
+                    Lanjut Mengerjakan
+                </button>
+                <button onclick="confirmFinish()" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold px-5 py-2.5 rounded-2xl">
+                    Ya, Selesai!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. SISTEM EFEK SUARA (WEB AUDIO API)
+        // ==========================================
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('icon-sound-on').classList.toggle('hidden', !soundEnabled);
+            document.getElementById('icon-sound-off').classList.toggle('hidden', soundEnabled);
+            if (soundEnabled) {
+                initAudio();
+                playTone(523.25, 'sine', 0.1, 0.15);
+            }
+        }
+
+        function playTone(freq, type, duration, vol = 0.2, delay = 0) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+                gain.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(audioCtx.currentTime + delay);
+                osc.stop(audioCtx.currentTime + delay + duration);
+            } catch (e) {}
+        }
+
+        function playSoundCorrect() {
+            playTone(523.25, 'triangle', 0.15, 0.25, 0);      // C5
+            playTone(659.25, 'triangle', 0.15, 0.25, 0.1);    // E5
+            playTone(783.99, 'triangle', 0.3, 0.25, 0.2);     // G5
+        }
+
+        function playSoundWrong() {
+            playTone(300, 'sawtooth', 0.2, 0.18, 0);
+            playTone(230, 'sawtooth', 0.3, 0.18, 0.15);
+        }
+
+        function playSoundWin() {
+            const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+            notes.forEach((n, i) => playTone(n, 'triangle', 0.22, 0.25, i * 0.13));
+        }
+
+        // ==========================================
+        // 2. ILUSTRASI SVG EDUKATIF (BAGIAN I & III)
+        // ==========================================
+        const SVG_ART = {
+            // Bagian I: Permainan Tradisional
+            jala_ikan: `
+                <svg viewBox="0 0 300 180" class="w-full h-full">
+                    <rect width="300" height="180" rx="14" fill="#E0F2FE"/>
+                    <rect y="135" width="300" height="45" fill="#86EFAC"/>
+                    <!-- Dua anak berpegangan tangan membentuk Jala -->
+                    <g transform="translate(65, 45)">
+                        <circle cx="25" cy="20" r="14" fill="#FDBA74"/>
+                        <path d="M13,15 Q25,2 37,15" fill="#1E293B"/>
+                        <rect x="13" y="36" width="24" height="38" rx="8" fill="#F59E0B"/>
+                        <line x1="17" y1="74" x2="15" y2="98" stroke="#1E3A8A" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="33" y1="74" x2="35" y2="98" stroke="#1E3A8A" stroke-width="6" stroke-linecap="round"/>
+                        <!-- Tangan berpegangan -->
+                        <line x1="37" y1="45" x2="78" y2="45" stroke="#FDBA74" stroke-width="7" stroke-linecap="round"/>
+                    </g>
+                    <g transform="translate(130, 45)">
+                        <circle cx="25" cy="20" r="14" fill="#FDBA74"/>
+                        <path d="M13,15 Q25,2 37,15" fill="#451A03"/>
+                        <rect x="13" y="36" width="24" height="38" rx="8" fill="#10B981"/>
+                        <line x1="17" y1="74" x2="15" y2="98" stroke="#1E3A8A" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="33" y1="74" x2="35" y2="98" stroke="#1E3A8A" stroke-width="6" stroke-linecap="round"/>
+                    </g>
+                    <!-- Anak berlari sebagai Ikan -->
+                    <g transform="translate(215, 55)">
+                        <circle cx="20" cy="18" r="12" fill="#FDBA74"/>
+                        <rect x="10" y="32" width="20" height="32" rx="7" fill="#3B82F6"/>
+                        <line x1="14" y1="64" x2="6" y2="85" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+                        <line x1="26" y1="64" x2="34" y2="82" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+                        <text x="5" y="-2" font-size="11" font-weight="bold" fill="#0369A1">🐟 Ikan</text>
+                    </g>
+                    <text x="82" y="32" font-size="12" font-weight="bold" fill="#B45309">🤝 Jala Bergandengan</text>
+                </svg>`,
+
+            bola_keranjang: `
+                <svg viewBox="0 0 300 180" class="w-full h-full">
+                    <rect width="300" height="180" rx="14" fill="#FEF3C7"/>
+                    <rect y="140" width="300" height="40" fill="#4ADE80"/>
+                    <!-- Keranjang -->
+                    <polygon points="210,95 265,95 256,142 219,142" fill="#D97706" stroke="#78350F" stroke-width="3"/>
+                    <line x1="222" y1="95" x2="226" y2="142" stroke="#78350F" stroke-width="2"/>
+                    <line x1="238" y1="95" x2="238" y2="142" stroke="#78350F" stroke-width="2"/>
+                    <line x1="253" y1="95" x2="249" y2="142" stroke="#78350F" stroke-width="2"/>
+                    <!-- Anak Melempar Bola -->
+                    <g transform="translate(45, 45)">
+                        <circle cx="25" cy="20" r="14" fill="#FDBA74"/>
+                        <rect x="13" y="36" width="24" height="40" rx="8" fill="#EF4444"/>
+                        <line x1="18" y1="76" x2="14" y2="100" stroke="#1E3A8A" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="32" y1="76" x2="38" y2="100" stroke="#1E3A8A" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="35" y1="44" x2="58" y2="26" stroke="#FDBA74" stroke-width="6" stroke-linecap="round"/>
+                    </g>
+                    <!-- Lintasan Bola -->
+                    <path d="M110,65 Q170,15 232,85" stroke="#F97316" stroke-width="3" stroke-dasharray="6,6" fill="none"/>
+                    <circle cx="175" cy="40" r="13" fill="#F97316" stroke="#9A3412" stroke-width="2"/>
+                </svg>`,
+
+            ekor_naga: `
+                <svg viewBox="0 0 300 180" class="w-full h-full">
+                    <rect width="300" height="180" rx="14" fill="#ECFDF5"/>
+                    <rect y="140" width="300" height="40" fill="#86EFAC"/>
+                    <!-- Barisan 3 anak memegang pundak -->
+                    <g transform="translate(45, 50)">
+                        <circle cx="20" cy="18" r="12" fill="#FDBA74"/>
+                        <rect x="10" y="32" width="20" height="36" rx="7" fill="#EC4899"/>
+                        <line x1="15" y1="68" x2="12" y2="92" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+                        <line x1="25" y1="68" x2="28" y2="92" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+                        <text x="2" y="-2" font-size="10" font-weight="bold" fill="#BE185D">Ekor</text>
+                    </g>
+                    <g transform="translate(95, 50)">
+                        <circle cx="20" cy="18" r="12" fill="#FDBA74"/>
+                        <rect x="10" y="32" width="20" height="36" rx="7" fill="#F59E0B"/>
+                        <line x1="15" y1="68" x2="12" y2="92" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+                        <line x1="25" y1="68" x2="28" y2="92" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+                        <!-- Tangan pegang pundak depan -->
+                        <line x1="12" y1="40" x2="-25" y2="38" stroke="#FDBA74" stroke-width="5" stroke-linecap="round"/>
+                    </g>
+                    <g transform="translate(145, 50)">
+                        <circle cx="20" cy="18" r="12" fill="#FDBA74"/>
+                        <rect x="10" y="32" width="20" height="36" rx="7" fill="#10B981"/>
+                        <line x1="15" y1="68" x2="12" y2="92" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+                        <line x1="25" y1="68" x2="28" y2="92" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+                        <line x1="12" y1="40" x2="-25" y2="38" stroke="#FDBA74" stroke-width="5" stroke-linecap="round"/>
+                        <text x="0" y="-2" font-size="10" font-weight="bold" fill="#047857">Kepala</text>
+                    </g>
+                    <!-- Anak pengejar ekor -->
+                    <g transform="translate(220, 52)">
+                        <circle cx="20" cy="18" r="12" fill="#FDBA74"/>
+                        <rect x="10" y="32" width="20" height="36" rx="7" fill="#3B82F6"/>
+                        <line x1="15" y1="68" x2="10" y2="90" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+                        <line x1="25" y1="68" x2="32" y2="90" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+                        <line x1="10" y1="42" x2="-12" y2="38" stroke="#FDBA74" stroke-width="5" stroke-linecap="round"/>
+                    </g>
+                </svg>`,
+
+            suit_jepang: `
+                <svg viewBox="0 0 300 180" class="w-full h-full">
+                    <rect width="300" height="180" rx="14" fill="#FFF1F2"/>
+                    <!-- Simbol Batu, Gunting, Kertas -->
+                    <g transform="translate(30, 38)">
+                        <rect width="70" height="95" rx="14" fill="#FFFFFF" stroke="#F43F5E" stroke-width="3"/>
+                        <text x="35" y="52" text-anchor="middle" font-size="34">✊</text>
+                        <text x="35" y="80" text-anchor="middle" font-size="12" font-weight="bold" fill="#9F1239">BATU</text>
+                    </g>
+                    <g transform="translate(115, 38)">
+                        <rect width="70" height="95" rx="14" fill="#FFFFFF" stroke="#F59E0B" stroke-width="3"/>
+                        <text x="35" y="52" text-anchor="middle" font-size="34">✌️</text>
+                        <text x="35" y="80" text-anchor="middle" font-size="12" font-weight="bold" fill="#92400E">GUNTING</text>
+                    </g>
+                    <g transform="translate(200, 38)">
+                        <rect width="70" height="95" rx="14" fill="#FFFFFF" stroke="#10B981" stroke-width="3"/>
+                        <text x="35" y="52" text-anchor="middle" font-size="34">✋</text>
+                        <text x="35" y="80" text-anchor="middle" font-size="12" font-weight="bold" fill="#065F46">KERTAS</text>
+                    </g>
+                    <text x="150" y="158" text-anchor="middle" font-size="13" font-weight="bold" fill="#881337">Jan - Ken - Pon!</text>
+                </svg>`,
+
+            bentengan: `
+                <svg viewBox="0 0 300 180" class="w-full h-full">
+                    <rect width="300" height="180" rx="14" fill="#EFF6FF"/>
+                    <rect y="140" width="300" height="40" fill="#86EFAC"/>
+                    <!-- Tiang Benteng Kiri -->
+                    <rect x="35" y="45" width="14" height="98" rx="4" fill="#78350F"/>
+                    <polygon points="49,48 80,58 49,68" fill="#EF4444"/>
+                    <!-- Penjaga Benteng Kiri -->
+                    <g transform="translate(52, 55)">
+                        <circle cx="18" cy="16" r="11" fill="#FDBA74"/>
+                        <rect x="9" y="29" width="18" height="34" rx="6" fill="#EF4444"/>
+                        <line x1="13" y1="63" x2="11" y2="85" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+                        <line x1="23" y1="63" x2="25" y2="85" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+                        <line x1="9" y1="38" x2="-8" y2="35" stroke="#FDBA74" stroke-width="5" stroke-linecap="round"/>
+                    </g>
+                    <!-- Tiang Benteng Kanan -->
+                    <rect x="250" y="45" width="14" height="98" rx="4" fill="#78350F"/>
+                    <polygon points="250,48 219,58 250,68" fill="#3B82F6"/>
+                    <!-- Penyerang berlari menyentuh benteng -->
+                    <g transform="translate(150, 55)">
+                        <circle cx="18" cy="16" r="11" fill="#FDBA74"/>
+                        <rect x="9" y="29" width="18" height="34" rx="6" fill="#3B82F6"/>
+                        <line x1="13" y1="63" x2="4" y2="84" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+                        <line x1="23" y1="63" x2="32" y2="82" stroke="#1E293B" stroke-width="5" stroke-linecap="round"/>
+                    </g>
+                    <text x="150" y="30" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E3A8A">🏰 Jaga & Rebut Tiang Benteng!</text>
+                </svg>`,
+
+            // Bagian III: Gerakan Dasar PJOK Kelas 2
+            sikap_bangau: `
+                <svg viewBox="0 0 300 180" class="w-full h-full">
+                    <rect width="300" height="180" rx="14" fill="#E0F2FE"/>
+                    <rect y="145" width="300" height="35" fill="#4ADE80"/>
+                    <!-- Anak berdiri satu kaki (sikap bangau) tangan direntangkan -->
+                    <g transform="translate(125, 25)">
+                        <circle cx="25" cy="18" r="14" fill="#FDBA74"/>
+                        <path d="M13,13 Q25,2 37,13" fill="#1E293B"/>
+                        <rect x="13" y="34" width="24" height="42" rx="8" fill="#F59E0B"/>
+                        <!-- Tangan direntangkan ke samping -->
+                        <line x1="-22" y1="42" x2="72" y2="42" stroke="#FDBA74" stroke-width="6" stroke-linecap="round"/>
+                        <!-- Kaki tumpu lurus -->
+                        <line x1="21" y1="76" x2="21" y2="120" stroke="#1E3A8A" stroke-width="7" stroke-linecap="round"/>
+                        <!-- Kaki satu ditekuk menempel lutut -->
+                        <path d="M29,76 L45,92 L25,98" stroke="#1E3A8A" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                </svg>`,
+
+            pesawat_terbang: `
+                <svg viewBox="0 0 300 180" class="w-full h-full">
+                    <rect width="300" height="180" rx="14" fill="#F0F9FF"/>
+                    <rect y="145" width="300" height="35" fill="#86EFAC"/>
+                    <!-- Anak sikap pesawat terbang -->
+                    <g transform="translate(110, 35)">
+                        <!-- Kaki tumpu -->
+                        <line x1="45" y1="65" x2="45" y2="110" stroke="#1E3A8A" stroke-width="7" stroke-linecap="round"/>
+                        <!-- Badan membungkuk datar -->
+                        <rect x="25" y="45" width="46" height="22" rx="8" fill="#10B981"/>
+                        <!-- Kepala di depan -->
+                        <circle cx="84" cy="52" r="13" fill="#FDBA74"/>
+                        <!-- Kaki belakang lurus ke belakang -->
+                        <line x1="25" y1="54" x2="-22" y2="50" stroke="#1E3A8A" stroke-width="7" stroke-linecap="round"/>
+                        <!-- Tangan direntangkan seperti sayap -->
+                        <line x1="48" y1="30" x2="48" y2="75" stroke="#FDBA74" stroke-width="6" stroke-linecap="round"/>
+                    </g>
+                </svg>`,
+
+            cium_lutut: `
+                <svg viewBox="0 0 300 180" class="w-full h-full">
+                    <rect width="300" height="180" rx="14" fill="#FEF3C7"/>
+                    <rect y="140" width="300" height="40" fill="#FDE68A"/>
+                    <!-- Matras biru -->
+                    <rect x="65" y="132" width="170" height="12" rx="4" fill="#3B82F6"/>
+                    <!-- Duduk selonjor mencium lutut -->
+                    <g transform="translate(95, 65)">
+                        <!-- Kaki lurus ke depan -->
+                        <line x1="25" y1="62" x2="115" y2="62" stroke="#1E3A8A" stroke-width="8" stroke-linecap="round"/>
+                        <!-- Badan membungkuk ke depan -->
+                        <path d="M22,62 Q35,28 75,45" stroke="#EC4899" stroke-width="20" fill="none" stroke-linecap="round"/>
+                        <!-- Kepala mendekati lutut -->
+                        <circle cx="85" cy="46" r="12" fill="#FDBA74"/>
+                        <!-- Tangan memegang ujung kaki -->
+                        <line x1="65" y1="45" x2="115" y2="58" stroke="#FDBA74" stroke-width="5" stroke-linecap="round"/>
+                    </g>
+                </svg>`,
+
+            meliukkan_badan: `
+                <svg viewBox="0 0 300 180" class="w-full h-full">
+                    <rect width="300" height="180" rx="14" fill="#ECFDF5"/>
+                    <rect y="145" width="300" height="35" fill="#4ADE80"/>
+                    <!-- Berdiri meliukkan badan ke samping -->
+                    <g transform="translate(125, 25)">
+                        <!-- Kaki terbuka selebar bahu -->
+                        <line x1="18" y1="78" x2="10" y2="120" stroke="#1E3A8A" stroke-width="7" stroke-linecap="round"/>
+                        <line x1="32" y1="78" x2="40" y2="120" stroke="#1E3A8A" stroke-width="7" stroke-linecap="round"/>
+                        <!-- Badan melengkung ke kanan -->
+                        <path d="M25,78 Q28,52 44,36" stroke="#F59E0B" stroke-width="22" fill="none" stroke-linecap="round"/>
+                        <circle cx="52" cy="22" r="13" fill="#FDBA74"/>
+                        <!-- Tangan di atas kepala melengkung ke samping -->
+                        <path d="M35,38 Q48,4 72,22" stroke="#FDBA74" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <path d="M72,35 Q82,45 75,58" stroke="#059669" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+                    </g>
+                </svg>`,
+
+            guling_depan: `
+                <svg viewBox="0 0 300 180" class="w-full h-full">
+                    <rect width="300" height="180" rx="14" fill="#EFF6FF"/>
+                    <rect x="45" y="135" width="210" height="14" rx="5" fill="#2563EB"/>
+                    <!-- Anak berguling membulat di matras -->
+                    <g transform="translate(115, 65)">
+                        <circle cx="35" cy="35" r="28" fill="#F59E0B" stroke="#B45309" stroke-width="3"/>
+                        <circle cx="52" cy="48" r="11" fill="#FDBA74"/>
+                        <path d="M12,18 Q35,-5 62,15" stroke="#10B981" stroke-width="3" stroke-dasharray="5,4" fill="none"/>
+                        <polygon points="62,15 54,10 58,20" fill="#10B981"/>
+                    </g>
+                    <text x="150" y="32" text-anchor="middle" font-size="12" font-weight="bold" fill="#1E40AF">Berguling di Atas Matras</text>
+                </svg>`,
+
+            mendorong_tembok: `
+                <svg viewBox="0 0 300 180" class="w-full h-full">
+                    <rect width="300" height="180" rx="14" fill="#FFF7ED"/>
+                    <rect y="145" width="300" height="35" fill="#A7F3D0"/>
+                    <!-- Tembok Bata -->
+                    <rect x="205" y="25" width="40" height="120" fill="#DC2626" stroke="#7F1D1D" stroke-width="3"/>
+                    <line x1="205" y1="55" x2="245" y2="55" stroke="#FECACA" stroke-width="2"/>
+                    <line x1="205" y1="85" x2="245" y2="85" stroke="#FECACA" stroke-width="2"/>
+                    <line x1="205" y1="115" x2="245" y2="115" stroke="#FECACA" stroke-width="2"/>
+                    <!-- Anak mendorong tembok -->
+                    <g transform="translate(115, 42)">
+                        <circle cx="32" cy="18" r="13" fill="#FDBA74"/>
+                        <path d="M22,34 L38,34 L28,74 L12,74 Z" fill="#3B82F6"/>
+                        <!-- Kaki kuda-kuda -->
+                        <line x1="15" y1="74" x2="-5" y2="103" stroke="#1E3A8A" stroke-width="7" stroke-linecap="round"/>
+                        <line x1="25" y1="74" x2="45" y2="103" stroke="#1E3A8A" stroke-width="7" stroke-linecap="round"/>
+                        <!-- Kedua tangan lurus mendorong tembok -->
+                        <line x1="35" y1="42" x2="90" y2="42" stroke="#FDBA74" stroke-width="7" stroke-linecap="round"/>
+                    </g>
+                </svg>`,
+
+            jalan_jinjit: `
+                <svg viewBox="0 0 300 180" class="w-full h-full">
+                    <rect width="300" height="180" rx="14" fill="#F0FDF4"/>
+                    <rect y="145" width="300" height="35" fill="#4ADE80"/>
+                    <!-- Anak berjalan jinjit dengan ujung jari kaki -->
+                    <g transform="translate(125, 18)">
+                        <circle cx="25" cy="18" r="14" fill="#FDBA74"/>
+                        <rect x="13" y="34" width="24" height="42" rx="8" fill="#8B5CF6"/>
+                        <line x1="-15" y1="42" x2="65" y2="42" stroke="#FDBA74" stroke-width="6" stroke-linecap="round"/>
+                        <!-- Kaki jinjit -->
+                        <line x1="18" y1="76" x2="18" y2="115" stroke="#1E3A8A" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="18" y1="115" x2="26" y2="127" stroke="#FDBA74" stroke-width="5" stroke-linecap="round"/>
+                        <line x1="32" y1="76" x2="32" y2="115" stroke="#1E3A8A" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="32" y1="115" x2="40" y2="127" stroke="#FDBA74" stroke-width="5" stroke-linecap="round"/>
+                    </g>
+                    <text x="150" y="166" text-anchor="middle" font-size="11" font-weight="bold" fill="#065F46">Bertumpu pada Ujung Jari Kaki</text>
+                </svg>`,
+
+            menendang_bola: `
+                <svg viewBox="0 0 300 180" class="w-full h-full">
+                    <rect width="300" height="180" rx="14" fill="#ECFDF5"/>
+                    <rect y="142" width="300" height="38" fill="#22C55E"/>
+                    <!-- Anak menendang bola -->
+                    <g transform="translate(85, 35)">
+                        <circle cx="25" cy="18" r="14" fill="#FDBA74"/>
+                        <rect x="13" y="34" width="24" height="42" rx="8" fill="#EF4444"/>
+                        <line x1="18" y1="76" x2="14" y2="107" stroke="#1E3A8A" stroke-width="7" stroke-linecap="round"/>
+                        <!-- Kaki mengayun menendang -->
+                        <line x1="30" y1="76" x2="62" y2="95" stroke="#1E3A8A" stroke-width="7" stroke-linecap="round"/>
+                    </g>
+                    <!-- Bola sepak -->
+                    <circle cx="168" cy="128" r="14" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
+                    <polygon points="168,121 174,125 172,132 164,132 162,125" fill="#1E293B"/>
+                    <path d="M188,120 L215,105" stroke="#F59E0B" stroke-width="3" stroke-dasharray="4,4"/>
+                </svg>`,
+
+            melompat_depan: `
+                <svg viewBox="0 0 300 180" class="w-full h-full">
+                    <rect width="300" height="180" rx="14" fill="#FEFCE8"/>
+                    <rect y="142" width="300" height="38" fill="#86EFAC"/>
+                    <!-- Anak melompat ke depan di udara -->
+                    <g transform="translate(125, 22)">
+                        <circle cx="25" cy="16" r="13" fill="#FDBA74"/>
+                        <rect x="14" y="31" width="22" height="36" rx="8" fill="#0EA5E9"/>
+                        <!-- Tangan mengayun ke depan -->
+                        <line x1="34" y1="38" x2="55" y2="25" stroke="#FDBA74" stroke-width="6" stroke-linecap="round"/>
+                        <!-- Kedua kaki ditekuk di udara -->
+                        <path d="M18,67 L28,82 L15,94" stroke="#1E3A8A" stroke-width="6" fill="none" stroke-linecap="round"/>
+                        <path d="M30,67 L40,82 L27,94" stroke="#1E3A8A" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    </g>
+                    <path d="M85,138 Q150,95 215,138" stroke="#F59E0B" stroke-width="3" stroke-dasharray="6,5" fill="none"/>
+                </svg>`,
+
+            menangkap_bola: `
+                <svg viewBox="0 0 300 180" class="w-full h-full">
+                    <rect width="300" height="180" rx="14" fill="#E0F2FE"/>
+                    <rect y="142" width="300" height="38" fill="#4ADE80"/>
+                    <!-- Anak bersiap menangkap bola dengan dua tangan -->
+                    <g transform="translate(145, 35)">
+                        <circle cx="25" cy="18" r="14" fill="#FDBA74"/>
+                        <rect x="13" y="34" width="24" height="42" rx="8" fill="#10B981"/>
+                        <line x1="18" y1="76" x2="14" y2="107" stroke="#1E3A8A" stroke-width="7" stroke-linecap="round"/>
+                        <line x1="32" y1="76" x2="36" y2="107" stroke="#1E3A8A" stroke-width="7" stroke-linecap="round"/>
+                        <!-- Dua tangan terbuka ke depan -->
+                        <line x1="14" y1="42" x2="-18" y2="36" stroke="#FDBA74" stroke-width="6" stroke-linecap="round"/>
+                        <line x1="14" y1="50" x2="-18" y2="48" stroke="#FDBA74" stroke-width="6" stroke-linecap="round"/>
+                    </g>
+                    <!-- Bola datang -->
+                    <circle cx="105" cy="76" r="13" fill="#F97316" stroke="#9A3412" stroke-width="2"/>
+                    <path d="M60,76 L85,76" stroke="#F97316" stroke-width="3" stroke-dasharray="4,4"/>
+                </svg>`
+        };
+
+        // ==========================================
+        // 3. BANK 60 SOAL PJOK KELAS 2 SD (SESUAI KISI-KISI)
+        // ==========================================
+        // Struktur: { id, part, category, art, question, options: [benar, salah1, salah2, salah3], explanation }
+        // Catatan: Opsi index 0 adalah jawaban benar, yang NANTI AKAN DIACAK menggunakan Fisher-Yates shuffle!
+        const RAW_QUESTIONS = [
+            // ==========================================================
+            // BAGIAN I (No. 1 - 20): Permainan Jala Ikan, Estafet Lempar
+            // Bola Keranjang, Ekor Naga, Suit Jepang, dan Bentengan.
+            // ==========================================================
+            {
+                id: 1, part: 1, category: "Bagian I: Permainan", art: "jala_ikan",
+                question: "Perhatikan gambar di atas! Dua anak saling bergandengan tangan untuk menangkap teman yang berlari. Nama permainan tersebut adalah ...",
+                options: ["Permainan Jala Ikan", "Permainan Bentengan", "Permainan Suit Jepang", "Permainan Ekor Naga"],
+                explanation: "Pada permainan Jala Ikan, dua atau lebih anak bergandengan tangan membentuk jala untuk menangkap teman yang berperan sebagai ikan."
+            },
+            {
+                id: 2, part: 1, category: "Bagian I: Permainan", art: "bola_keranjang",
+                question: "Amati gambar anak yang sedang melempar bola menuju keranjang secara bergantian! Permainan ini bernama ...",
+                options: ["Estafet Lempar Bola Keranjang", "Permainan Jala Ikan", "Permainan Ekor Naga", "Permainan Bentengan"],
+                explanation: "Estafet lempar bola keranjang melatih ketepatan lemparan dan kerja sama kelompok secara bergantian."
+            },
+            {
+                id: 3, part: 1, category: "Bagian I: Permainan", art: "ekor_naga",
+                question: "Lihat gambar barisan anak yang saling memegang pundak temannya seperti ular atau naga! Permainan ini disebut ...",
+                options: ["Permainan Ekor Naga", "Permainan Suit Jepang", "Permainan Bentengan", "Estafet Bola Keranjang"],
+                explanation: "Permainan Ekor Naga dimainkan dengan berbaris memegang pundak atau pinggang teman di depannya."
+            },
+            {
+                id: 4, part: 1, category: "Bagian I: Permainan", art: "suit_jepang",
+                question: "Perhatikan gambar simbol tangan batu, gunting, dan kertas! Permainan tradisional yang menggunakan gerakan tersebut adalah ...",
+                options: ["Suit Jepang", "Jala Ikan", "Ekor Naga", "Bentengan"],
+                explanation: "Suit Jepang (Jan-Ken-Pon) menggunakan tiga bentuk jari yaitu batu (mengepal), gunting (dua jari), dan kertas (telapak terbuka)."
+            },
+            {
+                id: 5, part: 1, category: "Bagian I: Permainan", art: "bentengan",
+                question: "Amati gambar dua kelompok yang menjaga tiang markasnya agar tidak disentuh lawan! Nama permainan ini adalah ...",
+                options: ["Permainan Bentengan", "Permainan Jala Ikan", "Permainan Ekor Naga", "Permainan Suit Jepang"],
+                explanation: "Permainan Bentengan bertujuan menjaga tiang benteng kelompok sendiri dan berusaha menyentuh benteng lawan."
+            },
+            {
+                id: 6, part: 1, category: "Bagian I: Permainan", art: null,
+                question: "Dalam permainan Jala Ikan, anak-anak yang bertugas menangkap teman harus selalu ...",
+                options: ["Bergandengan tangan dan tidak boleh lepas", "Berlari sendirian ke segala arah", "Duduk diam di tengah lapangan", "Menutup mata dengan kain"],
+                explanation: "Jala ikan harus tetap bergandengan tangan. Jika gandengan lepas, tangkapan dianggap tidak sah."
+            },
+            {
+                id: 7, part: 1, category: "Bagian I: Permainan", art: null,
+                question: "Alat utama yang dibutuhkan saat bermain estafet lempar bola keranjang adalah ...",
+                options: ["Bola dan keranjang", "Tali tambang dan peluit", "Raket dan kok bulu tangkis", "Tongkat kasti dan pemukul"],
+                explanation: "Sesuai namanya, alat yang digunakan adalah bola (seperti bola plastik/karet) dan keranjang sebagai sasaran."
+            },
+            {
+                id: 8, part: 1, category: "Bagian I: Permainan", art: "ekor_naga",
+                question: "Pada permainan Ekor Naga, bagian tubuh teman yang dipegang saat berbaris adalah ...",
+                options: ["Pundak atau pinggang teman di depannya", "Kepala teman di depannya", "Kaki teman di belakangnya", "Telinga teman di sampingnya"],
+                explanation: "Barisan naga saling memegang pundak atau pinggang teman di depannya dengan erat agar barisan tidak terputus."
+            },
+            {
+                id: 9, part: 1, category: "Bagian I: Permainan", art: "suit_jepang",
+                question: "Dalam permainan Suit Jepang, jika kamu mengeluarkan bentuk GUNTING dan temanmu mengeluarkan KERTAS, maka ...",
+                options: ["Kamu menang karena gunting memotong kertas", "Kamu kalah karena kertas membungkus gunting", "Hasilnya seri karena sama kuat", "Permainan dihentikan selamanya"],
+                explanation: "Aturan Suit Jepang: Gunting menang melawan kertas, kertas menang melawan batu, dan batu menang melawan gunting."
+            },
+            {
+                id: 10, part: 1, category: "Bagian I: Permainan", art: "bentengan",
+                question: "Benda yang sering dijadikan sebagai 'benteng' atau markas dalam permainan Bentengan di sekolah adalah ...",
+                options: ["Tiang bendera atau pohon", "Bola sepak kecil", "Kertas lipat", "Sendok makan"],
+                explanation: "Tiang bendera, tiang teras, atau pohon sering dijadikan benteng yang harus dijaga oleh masing-masing regu."
+            },
+            {
+                id: 11, part: 1, category: "Bagian I: Permainan", art: null,
+                question: "Permainan Jala Ikan paling aman dilakukan di tempat yang luas dan rata, seperti ...",
+                options: ["Lapangan sekolah atau halaman rumput", "Di dalam ruang kelas yang penuh meja", "Di pinggir jalan raya yang ramai", "Di tangga sekolah"],
+                explanation: "Permainan berlari membutuhkan tempat luas dan rata seperti lapangan sekolah agar tidak menabrak benda berbahaya."
+            },
+            {
+                id: 12, part: 1, category: "Bagian I: Permainan", art: null,
+                question: "Kata 'estafet' dalam permainan estafet lempar bola keranjang berarti dilakukan secara ...",
+                options: ["Bergantian dari satu teman ke teman berikutnya", "Sendirian tanpa bantuan teman", "Bersama-sama dalam satu waktu sekaligus", "Sambil tidur telentang"],
+                explanation: "Estafet artinya bersambung atau bergantian antar anggota dalam satu regu."
+            },
+            {
+                id: 13, part: 1, category: "Bagian I: Permainan", art: "ekor_naga",
+                question: "Tugas anak yang berada paling depan (Kepala Naga) dalam permainan Ekor Naga adalah ...",
+                options: ["Melindungi ekor naga agar tidak tertangkap", "Menangkap kepala teman sendiri", "Duduk di tanah sambil bertepuk tangan", "Melempar bola ke keranjang"],
+                explanation: "Kepala naga bertugas mengarahkan barisan dan melindungi teman paling belakang (ekor) agar tidak tersentuh."
+            },
+            {
+                id: 14, part: 1, category: "Bagian I: Permainan", art: "suit_jepang",
+                question: "Dalam Suit Jepang, simbol BATU ditunjukkan dengan posisi jari tangan ...",
+                options: ["Mengepal rapat", "Membuka lima jari lebar-lebar", "Mengacungkan jari telunjuk dan jari tengah", "Mengacungkan jempol saja"],
+                explanation: "Tangan mengepal melambangkan batu yang keras."
+            },
+            {
+                id: 15, part: 1, category: "Bagian I: Permainan", art: "bentengan",
+                question: "Sebuah regu dinyatakan menang dalam permainan Bentengan apabila berhasil ...",
+                options: ["Menyentuh tiang benteng milik lawan", "Berlari keluar dari lapangan sekolah", "Duduk paling lama di dekat tiang", "Menyembunyikan sepatu lawan"],
+                explanation: "Tujuan utama permainan Bentengan adalah berhasil menyentuh tiang benteng lawan tanpa tertangkap."
+            },
+            {
+                id: 16, part: 1, category: "Bagian I: Permainan", art: null,
+                question: "Dalam permainan Jala Ikan, apabila ada 'ikan' yang berhasil tertangkap oleh jala, maka anak tersebut akan ...",
+                options: ["Bergabung bergandengan tangan menjadi jala", "Langsung pulang ke rumah", "Menjadi wasit pertandingan", "Menghukum teman yang menangkapnya"],
+                explanation: "Ikan yang tertangkap bergabung menjadi bagian jala sehingga jala semakin panjang."
+            },
+            {
+                id: 17, part: 1, category: "Bagian I: Permainan", art: "bola_keranjang",
+                question: "Gerakan dasar manipulatif utama yang dilatih pada permainan estafet lempar bola keranjang adalah ...",
+                options: ["Melempar bola ke sasaran", "Menendang bola ke gawang", "Memukul bola dengan tongkat", "Menyundul bola dengan kepala"],
+                explanation: "Estafet lempar bola keranjang melatih gerak manipulatif melempar bola agar masuk ke dalam keranjang."
+            },
+            {
+                id: 18, part: 1, category: "Bagian I: Permainan", art: null,
+                question: "Agar barisan Ekor Naga tidak mudah putus saat berkelok-kelok, semua anggota regu harus ...",
+                options: ["Kompak dan mengikuti arah kepala naga", "Berlari sendiri-sendiri secepat mungkin", "Saling mendorong teman di depannya", "Melepaskan pegangan tangan"],
+                explanation: "Kekompakan dan kerja sama sangat diperlukan agar barisan naga tetap menyatu."
+            },
+            {
+                id: 19, part: 1, category: "Bagian I: Permainan", art: "suit_jepang",
+                question: "Dalam Suit Jepang, simbol KERTAS akan menang jika bertemu dengan simbol ...",
+                options: ["Batu (kertas membungkus batu)", "Gunting (gunting memotong kertas)", "Kertas (sama-sama kertas)", "Jempol"],
+                explanation: "Dalam aturan Suit Jepang, kertas dapat membungkus batu sehingga kertas menang."
+            },
+            {
+                id: 20, part: 1, category: "Bagian I: Permainan", art: null,
+                question: "Sikap yang harus ditunjukkan saat kita kalah dalam bermain Bentengan atau Suit Jepang adalah ...",
+                options: ["Menerima kekalahan dengan lapang dada dan sportivitas", "Marah-marah dan menyalahkan teman", "Menangis dan tidak mau berteman lagi", "Curang agar bisa menang"],
+                explanation: "Sportivitas berarti menerima hasil menang atau kalah dengan hati gembira dan tetap rukun."
+            },
+
+            // ==========================================================
+            // BAGIAN II (No. 21 - 40): Centang (✓) / Silang (X) tentang
+            // gerak melatih kelentukan (dalam format Pilihan Ganda).
+            // ==========================================================
+            {
+                id: 21, part: 2, category: "Bagian II: Kelentukan", art: null,
+                question: "Manakah pernyataan yang diberi tanda CENTANG (✓) karena termasuk gerak melatih kelentukan?",
+                options: ["Meliukkan badan ke samping kiri dan kanan", "Mendorong tembok dengan sekuat tenaga", "Berdiri dengan satu kaki selama 1 menit", "Berlari cepat mengelilingi lapangan"],
+                explanation: "Meliukkan badan ke kiri dan kanan melenturkan otot pinggang dan punggung (gerak kelentukan)."
+            },
+            {
+                id: 22, part: 2, category: "Bagian II: Kelentukan", art: "cium_lutut",
+                question: "Perhatikan pernyataan: 'Duduk selonjor lalu membungkuk mencium lutut melatih kelentukan.' Tanda yang tepat untuk pernyataan tersebut adalah ...",
+                options: ["Centang (✓), karena mencium lutut melenturkan punggung dan kaki", "Silang (✕), karena mencium lutut adalah gerakan berlari", "Silang (✕), karena gerakan itu membuat tubuh kaku", "Silang (✕), karena dilakukan sambil melompat"],
+                explanation: "Duduk mencium lutut adalah latihan kelentukan otot punggung dan paha belakang."
+            },
+            {
+                id: 23, part: 2, category: "Bagian II: Kelentukan", art: null,
+                question: "Manakah gerakan di bawah ini yang harus diberi tanda SILANG (✕) karena BUKAN gerak melatih kelentukan?",
+                options: ["Gerobak dorong bersama teman", "Memutar kedua lengan ke depan dan belakang", "Menekuk kepala ke kiri dan kanan secara perlahan", "Memutar pinggang ke kiri dan ke kanan"],
+                explanation: "Gerobak dorong melatih kekuatan otot lengan dan bahu, bukan kelentukan."
+            },
+            {
+                id: 24, part: 2, category: "Bagian II: Kelentukan", art: null,
+                question: "Gerakan memutar kedua lengan ke depan dan ke belakang bermanfaat untuk melatih kelentukan sendi ...",
+                options: ["Sendi bahu dan lengan", "Sendi pergelangan kaki", "Sendi jari-jari kaki", "Sendi lutut saja"],
+                explanation: "Memutar lengan melenturkan persendian pada bahu dan otot lengan."
+            },
+            {
+                id: 25, part: 2, category: "Bagian II: Kelentukan", art: null,
+                question: "Perhatikan pernyataan: 'Mendorong tembok termasuk gerak melatih kelentukan.' Apakah pernyataan ini benar (✓) atau salah (✕)?",
+                options: ["Silang (✕), karena mendorong tembok melatih kekuatan", "Centang (✓), karena tembok sangat lentur", "Centang (✓), karena dilakukan sambil tidur", "Silang (✕), karena mendorong tembok melatih keseimbangan"],
+                explanation: "Mendorong tembok adalah latihan kekuatan otot lengan dan bahu, sehingga diberi tanda silang (✕)."
+            },
+            {
+                id: 26, part: 2, category: "Bagian II: Kelentukan", art: "meliukkan_badan",
+                question: "Gerakan meliukkan badan seperti pohon tertiup angin melatih kelentukan bagian tubuh ...",
+                options: ["Pinggang dan batang tubuh", "Jari tangan dan kuku", "Telapak kaki", "Telinga dan hidung"],
+                explanation: "Meliukkan badan ke kiri dan kanan membuat otot pinggang lentur dan tidak mudah cedera."
+            },
+            {
+                id: 27, part: 2, category: "Bagian II: Kelentukan", art: null,
+                question: "Di bawah ini yang merupakan gerakan melatih kelentukan leher (diberi tanda ✓) adalah ...",
+                options: ["Menolehkan dan memiringkan kepala ke kiri dan kanan perlahan", "Melompat setinggi-tingginya di tempat", "Berjalan jinjit di atas garis lurus", "Menendang bola ke arah gawang"],
+                explanation: "Menolehkan dan memiringkan kepala secara perlahan melatih kelentukan otot leher."
+            },
+            {
+                id: 28, part: 2, category: "Bagian II: Kelentukan", art: null,
+                question: "Manakah pernyataan berikut yang mendapat tanda CENTANG (✓) tentang manfaat latihan kelentukan?",
+                options: ["Membuat tubuh tidak kaku dan terhindar dari cedera", "Membuat tubuh menjadi cepat lelah dan kaku", "Membuat tulang menjadi mudah patah", "Membuat kita tidak bisa berlari"],
+                explanation: "Latihan kelentukan membuat otot dan sendi lentur sehingga tubuh tidak kaku saat berolahraga."
+            },
+            {
+                id: 29, part: 2, category: "Bagian II: Kelentukan", art: null,
+                question: "Perhatikan gerakan: 'Berdiri sikap pesawat terbang'. Jika soal menanyakan gerak kelentukan, maka sikap pesawat terbang diberi tanda ...",
+                options: ["Silang (✕), karena sikap pesawat terbang melatih keseimbangan", "Centang (✓), karena sikap pesawat terbang adalah lari cepat", "Centang (✓), karena dilakukan dengan duduk", "Silang (✕), karena dilakukan di dalam air"],
+                explanation: "Sikap pesawat terbang adalah latihan keseimbangan tubuh, bukan latihan kelentukan."
+            },
+            {
+                id: 30, part: 2, category: "Bagian II: Kelentukan", art: null,
+                question: "Gerakan memutar pergelangan tangan dan pergelangan kaki sebelum olahraga termasuk latihan ...",
+                options: ["Kelentukan persendian tubuh", "Kekuatan mengangkat beban berat", "Kecepatan lari jarak pendek", "Keseimbangan di atas balok titian"],
+                explanation: "Memutar pergelangan tangan dan kaki melenturkan sendi sebelum melakukan aktivitas inti."
+            },
+            {
+                id: 31, part: 2, category: "Bagian II: Kelentukan", art: null,
+                question: "Manakah kegiatan berikut yang diberi tanda CENTANG (✓) sebagai gerak melatih kelentukan punggung?",
+                options: ["Sikap kayang atau membungkukkan badan menyentuh ujung kaki", "Lari bolak-balik memindahkan bola", "Push-up di atas matras", "Berjalan di atas garis lurus"],
+                explanation: "Membungkuk menyentuh ujung kaki atau sikap kayang melatih kelentukan otot punggung."
+            },
+            {
+                id: 32, part: 2, category: "Bagian II: Kelentukan", art: null,
+                question: "Saat melakukan gerakan mencium lutut pada latihan kelentukan, posisi kedua lutut sebaiknya ...",
+                options: ["Lurus dan tidak ditekuk", "Ditekuk tinggi ke atas", "Dibuka lebar ke samping", "Diangkat bergantian"],
+                explanation: "Saat duduk mencium lutut, kedua kaki diluruskan ke depan agar otot paha dan punggung teregang maksimal."
+            },
+            {
+                id: 33, part: 2, category: "Bagian II: Kelentukan", art: null,
+                question: "Perhatikan pernyataan: 'Melakukan peregangan (stretching) saat pemanasan melatih kelentukan otot.' Tanda yang tepat adalah ...",
+                options: ["Centang (✓), karena peregangan melenturkan otot sebelum olahraga", "Silang (✕), karena pemanasan dilarang saat olahraga", "Silang (✕), karena peregangan membuat otot kaku", "Silang (✕), karena dilakukan setelah tidur malam"],
+                explanation: "Peregangan saat pemanasan sangat penting untuk melenturkan otot dan mencegah kram."
+            },
+            {
+                id: 34, part: 2, category: "Bagian II: Kelentukan", art: null,
+                question: "Gerakan berikut ini yang BUKAN termasuk gerak kelentukan (diberi tanda ✕) adalah ...",
+                options: ["Tarik tambang bersama teman", "Memutar pinggang ke kiri dan kanan", "Meliukkan badan ke belakang", "Membungkuk menyentuh lantai dengan jari tangan"],
+                explanation: "Tarik tambang melatih kekuatan otot lengan dan kaki, sedangkan tiga pilihan lainnya melatih kelentukan."
+            },
+            {
+                id: 35, part: 2, category: "Bagian II: Kelentukan", art: null,
+                question: "Saat melakukan latihan kelentukan seperti memutar leher atau meliukkan badan, gerakan harus dilakukan secara ...",
+                options: ["Perlahan dan tidak terburu-buru", "Sangat cepat dan disentak-sentak", "Sambil berlari kencang", "Sambil menutup mata dan melompat"],
+                explanation: "Gerakan kelentukan harus dilakukan perlahan dan teratur agar otot tidak tertarik atau cedera."
+            },
+            {
+                id: 36, part: 2, category: "Bagian II: Kelentukan", art: null,
+                question: "Gerakan mengayunkan kedua lengan ke atas, ke bawah, dan ke samping termasuk gerak dasar ...",
+                options: ["Non-lokomotor yang melatih kelentukan", "Lokomotor berpindah tempat jauh", "Manipulatif menggunakan raket", "Berenang di kolam dalam"],
+                explanation: "Mengayunkan lengan dilakukan di tempat (non-lokomotor) dan melatih kelentukan sendi bahu."
+            },
+            {
+                id: 37, part: 2, category: "Bagian II: Kelentukan", art: null,
+                question: "Manakah pasangan gerakan yang KEDUANYA mendapat tanda CENTANG (✓) sebagai gerak kelentukan?",
+                options: ["Mencium lutut dan meliukkan badan", "Lari cepat dan lompat jauh", "Mendorong tembok dan tarik tambang", "Sikap bangau dan jalan jinjit"],
+                explanation: "Mencium lutut dan meliukkan badan sama-sama bertujuan melatih kelentukan tubuh."
+            },
+            {
+                id: 38, part: 2, category: "Bagian II: Kelentukan", art: null,
+                question: "Duduk dengan kedua kaki dibuka lebar ke samping (kangkang) lalu badan dibungkukkan ke depan melatih kelentukan ...",
+                options: ["Otot paha dan punggung", "Otot kelopak mata", "Otot rahang", "Otot pergelangan tangan"],
+                explanation: "Duduk kangkang lalu membungkuk ke depan meregangkan dan melenturkan otot paha dalam serta punggung."
+            },
+            {
+                id: 39, part: 2, category: "Bagian II: Kelentukan", art: null,
+                question: "Perhatikan pernyataan: 'Kelentukan adalah kemampuan persendian dan otot tubuh untuk bergerak dengan leluasa.' Pernyataan ini bernilai ...",
+                options: ["Benar / Centang (✓)", "Salah / Silang (✕)", "Tidak ada hubungannya dengan olahraga", "Hanya berlaku untuk hewan"],
+                explanation: "Kelentukan (fleksibilitas) memang kemampuan sendi dan otot untuk bergerak secara luas dan leluasa."
+            },
+            {
+                id: 40, part: 2, category: "Bagian II: Kelentukan", art: null,
+                question: "Waktu yang paling tepat untuk melakukan gerak peregangan kelentukan adalah pada saat ...",
+                options: ["Pemanasan sebelum olahraga dan pendinginan setelah olahraga", "Saat sedang makan siang di kantin", "Saat sedang menulis di buku tulis", "Saat sedang sakit demam"],
+                explanation: "Peregangan kelentukan dilakukan saat pemanasan dan pendinginan olahraga."
+            },
+
+            // ==========================================================
+            // BAGIAN III (No. 41 - 60): Amati gambar, kemudian tuliskan/pilih
+            // nama gerakan yang tepat!
+            // ==========================================================
+            {
+                id: 41, part: 3, category: "Bagian III: Amati Gambar", art: "sikap_bangau",
+                question: "Amati gambar anak yang berdiri dengan satu kaki dan kedua tangan direntangkan! Nama gerakan yang tepat adalah ...",
+                options: ["Berdiri satu kaki (Sikap Bangau)", "Sikap pesawat terbang", "Guling ke depan", "Mendorong tembok"],
+                explanation: "Berdiri dengan satu kaki sambil merentangkan tangan disebut sikap bangau untuk melatih keseimbangan."
+            },
+            {
+                id: 42, part: 3, category: "Bagian III: Amati Gambar", art: "pesawat_terbang",
+                question: "Perhatikan gambar anak yang membungkukkan badan datar ke depan dan meluruskan satu kaki ke belakang! Nama gerakan ini adalah ...",
+                options: ["Sikap pesawat terbang", "Duduk mencium lutut", "Berjalan jinjit", "Meliukkan badan"],
+                explanation: "Sikap pesawat terbang dilakukan dengan berdiri satu kaki, badan condong ke depan, kaki satunya lurus ke belakang, dan tangan direntangkan."
+            },
+            {
+                id: 43, part: 3, category: "Bagian III: Amati Gambar", art: "cium_lutut",
+                question: "Amati gambar anak yang duduk di atas matras dengan kaki lurus ke depan sambil membungkuk! Nama gerakan tersebut adalah ...",
+                options: ["Duduk selonjor mencium lutut", "Berguling ke depan", "Sikap pesawat terbang", "Berlari di tempat"],
+                explanation: "Gambar menunjukkan gerakan duduk selonjor mencium lutut untuk melatih kelentukan punggung."
+            },
+            {
+                id: 44, part: 3, category: "Bagian III: Amati Gambar", art: "meliukkan_badan",
+                question: "Lihat gambar anak yang berdiri membuka kaki selebar bahu lalu melengkungkan tubuhnya ke samping! Nama gerakan yang tepat adalah ...",
+                options: ["Meliukkan badan ke samping", "Mendorong tembok", "Melompat ke depan", "Menendang bola"],
+                explanation: "Gerakan melengkungkan batang tubuh ke kiri atau ke kanan disebut meliukkan badan."
+            },
+            {
+                id: 45, part: 3, category: "Bagian III: Amati Gambar", art: "guling_depan",
+                question: "Perhatikan gambar anak yang membulatkan badan di atas matras biru! Nama gerakan senam lantai tersebut adalah ...",
+                options: ["Berguling ke depan (Roll Depan)", "Berdiri satu kaki", "Berjalan jinjit", "Menangkap bola"],
+                explanation: "Berguling ke depan dilakukan di atas matras dengan tumpuan tengkuk dan punggung yang membulat."
+            },
+            {
+                id: 46, part: 3, category: "Bagian III: Amati Gambar", art: "mendorong_tembok",
+                question: "Amati gambar anak yang meletakkan kedua telapak tangannya pada dinding bata dengan posisi kaki kuda-kuda! Gerakan ini bernama ...",
+                options: ["Mendorong tembok", "Menarik tambang", "Meliukkan badan", "Melompat tinggi"],
+                explanation: "Gerakan mendorong tembok melatih kekuatan otot lengan, bahu, dan tungkai."
+            },
+            {
+                id: 47, part: 3, category: "Bagian III: Amati Gambar", art: "jalan_jinjit",
+                question: "Lihat gambar anak yang melangkah dengan bertumpu pada ujung jari-jari kakinya! Nama gerakan yang tepat adalah ...",
+                options: ["Berjalan jinjit", "Duduk mencium lutut", "Guling ke depan", "Menendang bola"],
+                explanation: "Berjalan jinjit adalah berjalan menggunakan ujung jari kaki untuk melatih keseimbangan dan kekuatan otot betis."
+            },
+            {
+                id: 48, part: 3, category: "Bagian III: Amati Gambar", art: "menendang_bola",
+                question: "Perhatikan gambar anak yang mengayunkan kakinya ke arah bola di lapangan! Nama gerakan manipulatif ini adalah ...",
+                options: ["Menendang bola", "Melempar bola", "Menangkap bola", "Memantulkan bola"],
+                explanation: "Menggerakkan bola menggunakan kaki disebut menendang bola."
+            },
+            {
+                id: 49, part: 3, category: "Bagian III: Amati Gambar", art: "melompat_depan",
+                question: "Amati gambar anak yang menolakkan kedua kakinya sehingga tubuhnya melayang maju! Nama gerakan lokomotor ini adalah ...",
+                options: ["Melompat ke depan", "Berdiri sikap bangau", "Duduk mencium lutut", "Mendorong tembok"],
+                explanation: "Melompat ke depan adalah gerakan berpindah tempat (lokomotor) dengan tolakan kaki ke arah depan."
+            },
+            {
+                id: 50, part: 3, category: "Bagian III: Amati Gambar", art: "menangkap_bola",
+                question: "Lihat gambar anak yang membuka kedua telapak tangannya menyambut datangnya bola! Nama gerakan ini adalah ...",
+                options: ["Menangkap bola", "Menendang bola", "Guling ke depan", "Berjalan jinjit"],
+                explanation: "Menghentikan dan memegang bola yang datang menggunakan kedua tangan disebut menangkap bola."
+            },
+            {
+                id: 51, part: 3, category: "Bagian III: Amati Gambar", art: "sikap_bangau",
+                question: "Gerakan pada gambar di atas (berdiri satu kaki) bertujuan utama untuk melatih ...",
+                options: ["Keseimbangan tubuh", "Kecepatan berlari", "Kekuatan mendorong beban", "Lemparan jarak jauh"],
+                explanation: "Berdiri dengan satu kaki melatih keseimbangan statis tubuh agar tidak mudah jatuh."
+            },
+            {
+                id: 52, part: 3, category: "Bagian III: Amati Gambar", art: "pesawat_terbang",
+                question: "Pada gambar sikap pesawat terbang di atas, posisi kedua lengan direntangkan ke samping menyerupai ...",
+                options: ["Sayap pesawat terbang", "Ekor ikan paus", "Roda sepeda", "Tiang bendera"],
+                explanation: "Kedua tangan direntangkan ke samping kanan dan kiri seperti sayap pesawat untuk menjaga keseimbangan."
+            },
+            {
+                id: 53, part: 3, category: "Bagian III: Amati Gambar", art: "guling_depan",
+                question: "Alat keselamatan yang wajib digunakan saat melakukan gerakan seperti pada gambar di atas adalah ...",
+                options: ["Matras senam", "Raket bulu tangkis", "Bola basket", "Keranjang sampah"],
+                explanation: "Matras digunakan sebagai alas empuk agar kepala, tengkuk, dan punggung aman saat berguling."
+            },
+            {
+                id: 54, part: 3, category: "Bagian III: Amati Gambar", art: "meliukkan_badan",
+                question: "Gerakan pada gambar di atas dilakukan tanpa berpindah tempat, sehingga termasuk gerak dasar ...",
+                options: ["Non-lokomotor", "Lokomotor", "Manipulatif", "Berenang"],
+                explanation: "Gerakan yang dilakukan di tempat tanpa berpindah posisi disebut gerak non-lokomotor."
+            },
+            {
+                id: 55, part: 3, category: "Bagian III: Amati Gambar", art: "jalan_jinjit",
+                question: "Saat melakukan gerakan berjalan jinjit seperti pada gambar, bagian telapak kaki yang menyentuh lantai adalah ...",
+                options: ["Ujung jari-jari kaki", "Tumit kaki bagian belakang", "Sisi luar telapak kaki", "Seluruh telapak kaki rata"],
+                explanation: "Berjalan jinjit mengangkat tumit ke atas sehingga hanya ujung jari-jari kaki yang menyentuh lantai."
+            },
+            {
+                id: 56, part: 3, category: "Bagian III: Amati Gambar", art: "mendorong_tembok",
+                question: "Gerakan mendorong tembok seperti tampak pada gambar bermanfaat untuk melatih ...",
+                options: ["Kekuatan otot lengan dan bahu", "Kelentukan otot leher", "Kecepatan berenang", "Keseimbangan di atas tali"],
+                explanation: "Mendorong benda diam seperti tembok melatih kekuatan otot lengan, dada, dan bahu."
+            },
+            {
+                id: 57, part: 3, category: "Bagian III: Amati Gambar", art: "menendang_bola",
+                question: "Gerakan menendang bola seperti pada gambar merupakan kombinasi gerak non-lokomotor (mengayun kaki) dan gerak ...",
+                options: ["Manipulatif (menggunakan objek bola)", "Tidur telentang", "Senam irama di air", "Berguling di matras"],
+                explanation: "Gerakan yang menggunakan alat atau objek seperti bola disebut gerak manipulatif."
+            },
+            {
+                id: 58, part: 3, category: "Bagian III: Amati Gambar", art: "cium_lutut",
+                question: "Jika kamu melakukan gerakan seperti pada gambar di atas (duduk mencium lutut), otot tubuh yang terasa meregang adalah ...",
+                options: ["Otot punggung dan paha belakang", "Otot pipi dan dagu", "Otot kelopak mata", "Otot daun telinga"],
+                explanation: "Membungkuk mencium lutut meregangkan otot punggung serta otot hamstring (paha belakang)."
+            },
+            {
+                id: 59, part: 3, category: "Bagian III: Amati Gambar", art: "melompat_depan",
+                question: "Saat mendarat setelah melakukan gerakan melompat ke depan seperti pada gambar, posisi kedua lutut sebaiknya ...",
+                options: ["Sedikit mengeper (ditekuk) agar tidak cedera", "Dikunci lurus dan kaku sekali", "Jatuh telungkup ke tanah", "Mendarat dengan kepala terlebih dahulu"],
+                explanation: "Mendarat dengan kedua kaki dan lutut sedikit mengeper meredam benturan sehingga kaki tetap aman."
+            },
+            {
+                id: 60, part: 3, category: "Bagian III: Amati Gambar", art: "menangkap_bola",
+                question: "Pandangan mata saat melakukan gerakan menangkap bola seperti pada gambar harus tertuju ke arah ...",
+                options: ["Datangnya bola", "Langit dan awan di atas", "Sepatu teman di samping", "Belakang punggung"],
+                explanation: "Mata harus fokus melihat arah datangnya bola agar dapat menangkapnya dengan tepat."
+            }
+        ];
+
+        // ==========================================
+        // 4. STATE GAME & PENGACAKAN (FISHER-YATES)
+        // ==========================================
+        let quizData = [];
+        let currentIndex = 0;
+        let userAnswers = []; // Menyimpan { selectedIndex, isCorrect }
+        let studentName = "Ksatria Nanas";
+        let isReviewMode = false;
+
+        // Fungsi Fisher-Yates Shuffle (Mengacak array secara merata dan adil)
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Siapkan soal dengan opsi jawaban A, B, C, D yang SELALU DIACAK
+        function prepareQuizData(shouldShuffleQuestions) {
+            let baseList = shouldShuffleQuestions ? shuffleArray(RAW_QUESTIONS) : [...RAW_QUESTIONS];
+            
+            quizData = baseList.map((q) => {
+                // Tandai mana teks jawaban yang benar sebelum diacak
+                const correctText = q.options[0];
+                const shuffledOptions = shuffleArray(q.options);
+                const correctIndex = shuffledOptions.indexOf(correctText);
+
+                return {
+                    ...q,
+                    shuffledOptions,
+                    correctIndex
+                };
+            });
+
+            userAnswers = new Array(quizData.length).fill(null);
+            currentIndex = 0;
+            isReviewMode = false;
+        }
+
+        // ==========================================
+        // 5. KONTROL ALUR GAME
+        // ==========================================
+        function startQuiz() {
+            const nameInput = document.getElementById('student-name').value.trim();
+            const errorMsg = document.getElementById('name-error');
+
+            if (!nameInput) {
+                errorMsg.classList.remove('hidden');
+                document.getElementById('student-name').focus();
+                playSoundWrong();
+                return;
+            }
+
+            errorMsg.classList.add('hidden');
+            studentName = nameInput;
+            document.getElementById('display-name').textContent = studentName;
+
+            const shouldShuffle = document.getElementById('shuffle-questions').checked;
+            prepareQuizData(shouldShuffle);
+
+            initAudio();
+            playTone(587.33, 'triangle', 0.15, 0.2);
+
+            document.getElementById('screen-start').classList.add('hidden');
+            document.getElementById('screen-result').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+            document.getElementById('btn-map').classList.remove('hidden');
+
+            renderQuestion();
+            renderMapGrid();
+        }
+
+        function renderQuestion() {
+            const q = quizData[currentIndex];
+            const ansState = userAnswers[currentIndex];
+
+            // Update Header Status
+            document.getElementById('q-current').textContent = currentIndex + 1;
+            const badge = document.getElementById('q-category-badge');
+            badge.textContent = q.category;
+
+            // Warna badge sesuai bagian kisi-kisi
+            badge.className = "font-extrabold px-3 py-1 rounded-xl text-xs border ";
+            if (q.part === 1) badge.className += "bg-emerald-100 text-emerald-800 border-emerald-300";
+            else if (q.part === 2) badge.className += "bg-amber-100 text-amber-800 border-amber-300";
+            else badge.className += "bg-sky-100 text-sky-800 border-sky-300";
+
+            // Update Progress Bar & Skor Benar
+            const progressPercent = ((currentIndex + 1) / quizData.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progressPercent}%`;
+            updateScoreCounter();
+
+            // Render Ilustrasi SVG jika ada
+            const illWrapper = document.getElementById('illustration-wrapper');
+            const illContainer = document.getElementById('illustration-container');
+            if (q.art && SVG_ART[q.art]) {
+                illWrapper.classList.remove('hidden');
+                illContainer.innerHTML = SVG_ART[q.art];
+            } else {
+                illWrapper.classList.add('hidden');
+                illContainer.innerHTML = '';
+            }
+
+            // Render Teks Soal
+            document.getElementById('question-text').textContent = `${currentIndex + 1}. ${q.question}`;
+
+            // Render Pilihan A, B, C, D (yang sudah diacak)
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            q.shuffledOptions.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                
+                let baseClass = "btn-3d w-full text-left p-3.5 sm:p-4 rounded-2xl border-3 font-bold text-sm sm:text-base flex items-center gap-3 transition-all ";
+                let badgeClass = "w-9 h-9 rounded-xl flex items-center justify-center font-display font-bold text-base shrink-0 ";
+
+                if (ansState === null) {
+                    // Belum dijawab
+                    baseClass += "bg-white hover:bg-amber-50 border-amber-300 text-amber-950 cursor-pointer";
+                    badgeClass += "bg-amber-100 text-amber-900 border border-amber-300";
+                } else {
+                    // Sudah dijawab -> tampilkan hijau untuk benar, merah untuk salah
+                    btn.disabled = true;
+                    if (idx === q.correctIndex) {
+                        baseClass += "bg-emerald-500 border-emerald-700 text-white animate-pop";
+                        badgeClass += "bg-white text-emerald-700";
+                    } else if (idx === ansState.selectedIndex && !ansState.isCorrect) {
+                        baseClass += "bg-rose-500 border-rose-700 text-white animate-shake";
+                        badgeClass += "bg-white text-rose-700";
+                    } else {
+                        baseClass += "bg-gray-100 border-gray-300 text-gray-500 opacity-75";
+                        badgeClass += "bg-gray-200 text-gray-600";
+                    }
+                }
+
+                btn.className = baseClass;
+                btn.innerHTML = `
+                    <span class="${badgeClass}">${letters[idx]}</span>
+                    <span class="flex-1 leading-snug">${optText}</span>
+                    ${ansState !== null && idx === q.correctIndex ? '<span class="text-xl">✓</span>' : ''}
+                    ${ansState !== null && idx === ansState.selectedIndex && !ansState.isCorrect ? '<span class="text-xl">✕</span>' : ''}
+                `;
+
+                if (ansState === null) {
+                    btn.onclick = () => selectAnswer(idx);
+                }
+
+                optionsContainer.appendChild(btn);
+            });
+
+            // Tampilkan / Sembunyikan Kotak Penjelasan
+            const feedbackBox = document.getElementById('feedback-box');
+            if (ansState !== null) {
+                feedbackBox.classList.remove('hidden');
+                if (ansState.isCorrect) {
+                    feedbackBox.className = "mt-5 p-4 rounded-2xl border-2 bg-emerald-50 border-emerald-400 text-emerald-950";
+                    document.getElementById('feedback-icon').textContent = "🍍";
+                    document.getElementById('feedback-title').textContent = "Hebat! Jawabanmu Benar (+1 Koin Nanas)";
+                } else {
+                    feedbackBox.className = "mt-5 p-4 rounded-2xl border-2 bg-rose-50 border-rose-400 text-rose-950";
+                    document.getElementById('feedback-icon').textContent = "💡";
+                    const correctLetter = letters[q.correctIndex];
+                    document.getElementById('feedback-title').textContent = `Kurang tepat! Jawaban yang benar adalah ${correctLetter}.`;
+                }
+                document.getElementById('feedback-explanation').textContent = q.explanation;
+            } else {
+                feedbackBox.classList.add('hidden');
+            }
+
+            // Update Tombol Navigasi Bawah
+            document.getElementById('btn-prev').disabled = currentIndex === 0;
+            const nextBtnText = document.getElementById('btn-next-text');
+            if (currentIndex === quizData.length - 1) {
+                nextBtnText.textContent = "Selesai & Lihat Nilai 🏆";
+            } else {
+                nextBtnText.textContent = "Soal Berikutnya";
+            }
+        }
+
+        function selectAnswer(selectedIndex) {
+            if (userAnswers[currentIndex] !== null) return;
+
+            const q = quizData[currentIndex];
+            const isCorrect = selectedIndex === q.correctIndex;
+
+            userAnswers[currentIndex] = {
+                selectedIndex,
+                isCorrect
+            };
+
+            if (isCorrect) {
+                playSoundCorrect();
+                fireMiniConfetti();
+            } else {
+                playSoundWrong();
+            }
+
+            renderQuestion();
+            renderMapGrid();
+        }
+
+        function prevQuestion() {
+            if (currentIndex > 0) {
+                currentIndex--;
+                playTone(440, 'sine', 0.08, 0.15);
+                renderQuestion();
+                renderMapGrid();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentIndex < quizData.length - 1) {
+                currentIndex++;
+                playTone(523.25, 'sine', 0.08, 0.15);
+                renderQuestion();
+                renderMapGrid();
+            } else {
+                finishQuizEarly();
+            }
+        }
+
+        function updateScoreCounter() {
+            const correctTotal = userAnswers.filter(a => a && a.isCorrect).length;
+            document.getElementById('score-count').textContent = correctTotal;
+        }
+
+        // ==========================================
+        // 6. PETA NAVIGASI 60 SOAL
+        // ==========================================
+        function toggleMapModal() {
+            const modal = document.getElementById('modal-map');
+            modal.classList.toggle('hidden');
+            if (!modal.classList.contains('hidden')) {
+                renderMapGrid();
+            }
+        }
+
+        function renderMapGrid() {
+            const grid = document.getElementById('map-grid');
+            grid.innerHTML = '';
+            let answeredCount = 0;
+
+            quizData.forEach((_, idx) => {
+                const ans = userAnswers[idx];
+                if (ans !== null) answeredCount++;
+
+                const btn = document.createElement('button');
+                btn.textContent = idx + 1;
+                let cls = "h-10 rounded-xl font-display font-bold text-sm border-2 transition ";
+
+                if (idx === currentIndex) {
+                    cls += "bg-amber-400 border-amber-700 text-amber-950 ring-2 ring-amber-500 scale-105";
+                } else if (ans === null) {
+                    cls += "bg-gray-100 hover:bg-amber-100 border-gray-300 text-gray-700";
+                } else if (ans.isCorrect) {
+                    cls += "bg-emerald-500 border-emerald-700 text-white";
+                } else {
+                    cls += "bg-rose-500 border-rose-700 text-white";
+                }
+
+                btn.className = cls;
+                btn.onclick = () => {
+                    currentIndex = idx;
+                    renderQuestion();
+                    toggleMapModal();
+                };
+                grid.appendChild(btn);
+            });
+
+            document.getElementById('map-progress-text').textContent = `Terjawab: ${answeredCount} / 60`;
+        }
+
+        // ==========================================
+        // 7. PENYELESAIAN UJIAN & LAYAR HASIL
+        // ==========================================
+        function finishQuizEarly() {
+            document.getElementById('modal-map').classList.add('hidden');
+            const unanswered = userAnswers.filter(a => a === null).length;
+
+            if (unanswered > 0 && !isReviewMode) {
+                document.getElementById('confirm-msg').textContent = 
+                    `Masih ada ${unanswered} soal yang belum kamu jawab. Yakin ingin mengakhiri ujian dan melihat nilaimu?`;
+                document.getElementById('modal-confirm').classList.remove('hidden');
+            } else {
+                showResults();
+            }
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('modal-confirm').classList.add('hidden');
+        }
+
+        function confirmFinish() {
+            closeConfirmModal();
+            showResults();
+        }
+
+        function showResults() {
+            document.getElementById('screen-quiz').classList.add('hidden');
+            document.getElementById('btn-map').classList.add('hidden');
+            document.getElementById('screen-result').classList.remove('hidden');
+
+            let totalCorrect = 0;
+            let p1Correct = 0, p2Correct = 0, p3Correct = 0;
+
+            quizData.forEach((q, idx) => {
+                const ans = userAnswers[idx];
+                if (ans && ans.isCorrect) {
+                    totalCorrect++;
+                    if (q.part === 1) p1Correct++;
+                    else if (q.part === 2) p2Correct++;
+                    else if (q.part === 3) p3Correct++;
+                }
+            });
+
+            const totalWrong = quizData.length - totalCorrect;
+            const finalScore = Math.round((totalCorrect / quizData.length) * 100);
+
+            document.getElementById('result-name').textContent = studentName;
+            document.getElementById('result-score').textContent = finalScore;
+            document.getElementById('result-correct').textContent = totalCorrect;
+            document.getElementById('result-wrong').textContent = totalWrong;
+
+            document.getElementById('stat-part1').textContent = `${p1Correct} / 20 Benar`;
+            document.getElementById('stat-part2').textContent = `${p2Correct} / 20 Benar`;
+            document.getElementById('stat-part3').textContent = `${p3Correct} / 20 Benar`;
+
+            // Tentukan Gelar dari Raja Nanas
+            let titleBadge = "";
+            if (finalScore >= 90) titleBadge = "Gelar: Ksatria Nanas Agung 👑🍍";
+            else if (finalScore >= 75) titleBadge = "Gelar: Panglima Istana Nanas ⭐";
+            else if (finalScore >= 60) titleBadge = "Gelar: Penjaga Kebun Nanas 🛡️";
+            else titleBadge = "Gelar: Ksatria Muda Kerajaan Nanas 🌱";
+
+            document.getElementById('result-title-badge').textContent = titleBadge;
+
+            playSoundWin();
+            fireBigConfetti();
+        }
+
+        function reviewQuiz() {
+            isReviewMode = true;
+            currentIndex = 0;
+            document.getElementById('screen-result').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+            document.getElementById('btn-map').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        function restartQuiz() {
+            const shouldShuffle = document.getElementById('shuffle-questions').checked;
+            prepareQuizData(shouldShuffle);
+            document.getElementById('screen-result').classList.add('hidden');
+            document.getElementById('screen-quiz').classList.remove('hidden');
+            document.getElementById('btn-map').classList.remove('hidden');
+            renderQuestion();
+            renderMapGrid();
+        }
+
+        // ==========================================
+        // 8. ANIMASI CONFETTI MERIAH
+        // ==========================================
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let animId = null;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        function createConfetti(count) {
+            const colors = ['#F59E0B', '#10B981', '#FDE047', '#3B82F6', '#EC4899', '#EF4444'];
+            for (let i = 0; i < count; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: -20 - Math.random() * 100,
+                    size: Math.random() * 8 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: Math.random() * 3 + 2,
+                    speedX: (Math.random() - 0.5) * 4,
+                    angle: Math.random() * 360,
+                    spin: (Math.random() - 0.5) * 10
+                });
+            }
+            if (!animId) animateConfetti();
+        }
+
+        function fireMiniConfetti() {
+            createConfetti(28);
+        }
+
+        function fireBigConfetti() {
+            createConfetti(140);
+        }
+
+        function animateConfetti() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach((p, idx) => {
+                p.y += p.speedY;
+                p.x += p.speedX;
+                p.angle += p.spin;
+
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate((p.angle * Math.PI) / 180);
+                ctx.fillStyle = p.color;
+                ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                ctx.restore();
+
+                if (p.y > canvas.height + 20) {
+                    particles.splice(idx, 1);
+                }
+            });
+
+            if (particles.length > 0) {
+                animId = requestAnimationFrame(animateConfetti);
+            } else {
+                animId = null;
+            }
+        }
+    </script>
+</body>
+</html>
